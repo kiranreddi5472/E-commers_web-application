@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Success | Anti-Gravity Store{% endblock %}
+
+{% block content %}
+<div class="glass-form" style="text-align: center; margin-top: 5rem;">
+    <h1 style="color: var(--neon-blue); margin-bottom: 1rem; font-size: 3rem;">Order Successful!</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">Your order #{{ order.id }} has been confirmed and is floating its way to you.</p>
+    
+    <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--glass-border); margin-bottom: 2rem; display: inline-block; text-align: left;">
+        <p><strong>Total Amount:</strong> <span class="neon-text">₹{{ order.total_price }}</span></p>
+        <p><strong>Status:</strong> {{ order.status }}</p>
+        <p><strong>Shipping To:</strong> {{ order.shipping_address }}</p>
+    </div>
+    
+    <div>
+        <a href="{% url 'home' %}" class="btn" style="display: inline-block; text-decoration: none; max-width: 200px;">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

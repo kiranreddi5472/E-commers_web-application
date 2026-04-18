@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login | Anti-Gravity Store{% endblock %}
+
+{% block content %}
+<div class="glass-form" style="margin-top: 5rem;">
+    <h1 style="text-align: center; margin-bottom: 2rem;"><span class="neon-text">Login</span></h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <button type="submit" class="btn" style="margin-top: 1.5rem;">Access the Void</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">
+        Don't have an account? <a href="{% url 'signup' %}" style="color: var(--neon-blue); text-decoration: none;">Sign Up</a>
+    </p>
+</div>
+
+<style>
+    /* Add some specific styling for django forms inside the glass form */
+    .glass-form p {
+        margin-bottom: 1.5rem;
+    }
+    .glass-form label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-muted);
+    }
+    .glass-form input {
+        width: 100%;
+        padding: 0.8rem;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+        color: white;
+        outline: none;
+        transition: 0.3s;
+    }
+    .glass-form input:focus {
+        border-color: var(--neon-blue);
+        box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+    }
+</style>
+{% endblock %}
